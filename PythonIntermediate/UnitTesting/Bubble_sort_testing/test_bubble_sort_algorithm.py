@@ -5,9 +5,10 @@ import pytest
 #Test case for sorting a short list of numbers
 def test_bubble_sort_algorithm_with_short_list():
     list_input = [2, 1, 3, 5]
+    copy_input_list = list_input.copy()  # Create a copy of the original list to sort it and compare with the result of bubble_sort
+    copy_input_list.sort()
     result = bubble_sort(list_input)
-    list_input.sort()
-    assert result == list_input
+    assert result == copy_input_list
 
 #Test case for sorting a long list of numbers with more than 100 elements
 def test_bubble_sort_algorithm_with_long_list_more_than_100_elements():
@@ -15,9 +16,10 @@ def test_bubble_sort_algorithm_with_long_list_more_than_100_elements():
     for number in range(0, 110):
         number = random.randint(0, 1000)
         list_input.append(number)
+    copy_input_list = list_input.copy()# Create a copy of the original list to sort it and compare with the result of bubble_sort
+    copy_input_list.sort()
     result = bubble_sort(list_input)
-    list_input.sort()
-    assert result == list_input
+    assert result == copy_input_list
 
 #Test case for sorting an empty list
 def test_bubble_sort_algorithm_with_empty_list():
